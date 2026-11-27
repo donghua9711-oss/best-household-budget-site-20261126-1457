@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CATEGORIES, BILLS, GOALS, USDA_PLANS, HOUSEHOLD } from "../app/data.js";
-import { money, monthTotals, spentPct, paceState, billsSummary, goalProgress, splitCheck, groceryBenchmark } from "../app/logic.js";
+import { CATEGORIES, BILLS, GOALS, USDA_PLANS, HOUSEHOLD, TRANSACTIONS } from "../app/data.js";
+import { money, monthTotals, spentPct, paceState, billsSummary, goalProgress, splitCheck, groceryBenchmark, txSums, donutSlices } from "../app/logic.js";
 
 test("the worked example is zero-based: planned lines sum to take-home pay", () => {
   const t = monthTotals(CATEGORIES, HOUSEHOLD.takeHome);
@@ -57,4 +57,21 @@ test("50/30/20 split of the example plan is needs-heavy, like real families", ()
 test("grocery benchmark reads the USDA table", () => {
   assert.equal(groceryBenchmark(USDA_PLANS, "Family of 4", "moderate"), 1328);
   assert.equal(groceryBenchmark(USDA_PLANS, "2 adults", "thrifty"), 612);
+});
+
+test("transactions reconcile exactly with the ledger", () => {
+  const s = txSums(TRANSACTIONS);
+  assert.equal(s.income, HOUSEHOLD.takeHome);
+  const t = monthTotals(CATEGORIES, HOUSEHOLD.takeHome);
+  assert.equal(s.spent, t.spent);
+  for (const c of CATEGORIES) assert.equal(s.perCat[c.id], c.spent, c.id);
+  assert.equal(s.net, t.leftToSpend);
+});
+
+test("donut slices cover the full circle in order", () => {
+  const slices = donutSlices(CATEGORIES.map((c) => ({ id: c.id, value: c.spent })));
+  assert.equal(slices[0].from, -90);
+  assert.ok(Math.abs(slices[slices.length - 1].to - 270) < 1e-9);
+  const housing = slices.find((s) => s.id === "housing");
+  assert.ok(Math.abs(housing.share - 1850 / 5975) < 1e-9);
 });

@@ -35,8 +35,8 @@ writeFileSync(
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
 
-// Hearth & Ledger guard: never hand in an entry whose dossier failed to build.
+// Ledger & Larder guard: never hand in an entry whose dossier failed to build.
 if (!existsSync(join(out, 'dossier.json'))) {
-  throw new Error('Hearth & Ledger: dossier.json missing after build — refusing to hand in an incomplete entry.');
+  throw new Error('Ledger & Larder: dossier.json missing after build — refusing to hand in an incomplete entry.');
 }
-console.log('Hearth & Ledger: app, screenshots and dossier.json handed in.');
+console.log('Ledger & Larder: app, screenshots and dossier.json handed in.');
