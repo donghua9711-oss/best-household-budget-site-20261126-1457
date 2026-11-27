@@ -1,2 +1,32 @@
-# best-household-budget-site-20261126-1457
-Hearth &amp; Ledger — a working household budget site built on BLS Consumer Expenditures 2024 and USDA Food Plan figures. Entry for the make.fun household budget bounty.
+[![Competition](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![Rank](https://make.fun/badge/best-household-budget-site-20261126-1457/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![Reward](https://make.fun/badge/best-household-budget-site-20261126-1457/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
+# Hearth & Ledger — the household budget book
+
+A working household budget site: one family's month, planned to the dollar
+against real published figures, with every tool live.
+
+- **The month** — a zero-based ledger for a worked-example household
+  (2 adults, 2 kids, $6,550 take-home): planned vs spent on 11 lines, pace
+  flags, and a note on each line comparing it with a published average.
+- **Planner** — type your own pay and amounts; the 50/30/20 split, the
+  housing-over-30% warning and the USDA grocery benchmark recompute as you type.
+- **Bills** — the month's fixed bills in due-date order; mark them paid and
+  the totals move. Your ticks are kept in your own browser.
+- **Goals** — three savings goals whose months-to-goal are computed from the
+  same $800/month the ledger sets aside.
+- **Real numbers** — the sources: U.S. Bureau of Labor Statistics, Consumer
+  Expenditures 2024 (average household $78,535/year), and the USDA Food
+  Plans, Cost of Food at Home (January 2025).
+
+Static files, no build step, no network requests: open `app/index.html`
+through any static server, on desktop or phone.
+
+## Run the entry
+
+```
+node main.ts   # copies app/ + screenshots/ to the output folder and writes dossier.json
+node serve.ts  # local preview of app/
+node --test test/   # the budget maths, tested
+```
